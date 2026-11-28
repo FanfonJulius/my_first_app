@@ -11,17 +11,26 @@ class CardApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.orange),
       ),
-      home: Scaffold(
-        appBar: AppBar(title: const Text('Profile')),
-        body: const Padding(
-          padding: EdgeInsets.all(16),
-          child: ProfileCard(
-            name: 'Fanfon Julius',
-            role: 'Student, Yaounde',
-            phone: '+237 6 54 57 19 14',
+      home: const FarmerList(),
+    );
+  }
+}
+
+class OverflowBad extends StatelessWidget {
+  const OverflowBad({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+      return const Row(
+      children: [
+        Expanded(
+          child: Text(
+            'A very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very very long title for one line',
+            overflow: TextOverflow.ellipsis,
           ),
         ),
-      ),
+        Icon(Icons.star),
+      ],
     );
   }
 }
